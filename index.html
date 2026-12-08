@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZYDRIS HP | Tienda</title>
+<style>
+:root{--bg:#050812;--panel:rgba(12,17,33,.88);--line:rgba(92,130,255,.27);--cyan:#54d7ff;--blue:#397cff;--purple:#9c62ff;--muted:#9aa9c5}
+*{box-sizing:border-box}body{margin:0;color:#f7f9ff;font:15px Inter,Segoe UI,Arial,sans-serif;background:#061006;background-image:url("assets/image-01.jpg");background-position:center top;background-size:cover;background-repeat:no-repeat;background-attachment:fixed;min-height:100vh}
+
+header.hero{position:relative;overflow:hidden;min-height:260px;padding:38px 18px 34px;text-align:center;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at center,#183862aa,transparent 65%),linear-gradient(120deg,#0a1326,#080a15)}
+.hero-mark{font-size:44px;color:#6ae2ff;text-shadow:0 0 25px #3ba7ff;line-height:1}.eyebrow{font-size:11px;letter-spacing:4px;color:#78dfff;font-weight:800}.hero-copy h1{font-size:clamp(32px,6vw,52px);letter-spacing:5px;margin:8px 0;color:#fff;text-shadow:0 0 22px #478cff66}.hero-copy h1 em{font-style:normal;color:#7adfff}.hero-copy p{color:#b9c9e9;margin:8px 0}.hero-tags{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:17px}.hero-tags span{font-size:12px;border:1px solid #31547b;border-radius:999px;padding:7px 12px;background:#0d1a2b}
+main{max-width:880px;margin:28px auto;padding:0 15px}.card{background:linear-gradient(145deg,rgba(16,24,44,.94),rgba(9,13,26,.94));border:1px solid var(--line);border-radius:20px;padding:20px;margin:15px 0;box-shadow:0 18px 55px #0005, inset 0 1px #ffffff09}h2{margin:0 0 15px;color:#d9ecff;font-size:20px}p{line-height:1.5}.muted{color:#a6b5d1}.small{font-size:12px;color:#94a5c2}.auth-icon{font-size:28px;color:var(--cyan);margin-bottom:6px;text-shadow:0 0 20px #47bfff}
+input,select,button,textarea{font:inherit;padding:12px 13px;border-radius:12px;border:1px solid #304968;background:#080e1c;color:white;margin:6px 0;width:100%;outline:none}input:focus,select:focus,textarea:focus{border-color:#65dfff;box-shadow:0 0 0 3px #44baff20}button{background:linear-gradient(100deg,#397dff,#7653f6);border:0;font-weight:800;cursor:pointer;box-shadow:0 6px 18px #345cff33;transition:.18s}button:hover{filter:brightness(1.12);transform:translateY(-1px)}button.secondary{background:linear-gradient(100deg,#152d4a,#242342);border:1px solid #37577a;box-shadow:none}.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.pkg{border:1px solid #2b4771;background:linear-gradient(160deg,#111d34,#0b1120);border-radius:16px;padding:16px;box-shadow:inset 0 1px #ffffff0a}.pkg b{display:block;font-size:18px;color:#e8f7ff}.pkg span{display:block;color:#69d8ff;margin:8px 0}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.status{padding:10px 12px;border-radius:11px;background:#101b2b;border:1px solid #294968;color:#a9d9ff}.msg{padding:11px;margin:8px 0;border-radius:12px;background:#142138;border:1px solid #263e60;overflow-wrap:anywhere}.mine{border-color:#6c54bc;background:#221d3b}.region-wrap{padding-bottom:8px}.support-card{text-align:center}.chat-modal{position:fixed;z-index:99;inset:0;background:#02040bdc;backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:14px}.chat-window{width:min(650px,100%);height:min(88vh,720px);display:flex;flex-direction:column;background:#0a1120;border:1px solid #3c65a1;border-radius:20px;box-shadow:0 0 50px #276cff33;padding:16px}.chat-top{display:flex;justify-content:space-between;align-items:center;padding:0 0 12px;border-bottom:1px solid #263c5a}.chat-top small{display:block;color:#8da7c9;margin-top:4px}.close-chat{width:44px;flex:none;margin:0;padding:4px;font-size:26px;background:#17243b;border:1px solid #35547a}.chat-history{flex:1;overflow:auto;padding:8px 0}.chat-window textarea{resize:vertical}.chat-window .small{margin:4px 0 0}.pkg button{margin-top:5px}
+@media(max-width:560px){header.hero{min-height:225px;padding-top:26px}.hero-copy h1{letter-spacing:2px}.card{padding:15px}.row{flex-direction:column}.row>*{width:100%}}
+.coupon-fab{position:fixed;z-index:90;right:18px;bottom:22px;width:auto;min-width:122px;border-radius:999px;padding:13px 17px;background:linear-gradient(100deg,#13a8d7,#6758f5);box-shadow:0 8px 28px #1b8cff66}.coupon-window{height:auto;max-height:88vh;overflow:auto}.coupon-window input{text-transform:uppercase}.coupon-result{padding:12px;border:1px solid #31547b;border-radius:12px;background:#0c1a2b}.coupon-success{color:#8ff0bd}.coupon-fab span{margin-left:5px}@media(max-width:560px){.coupon-fab{right:12px;bottom:14px}}
+
+.maintenance-screen{position:fixed;z-index:99999;inset:0;background:#020902;display:flex;align-items:center;justify-content:center;padding:0;text-align:center;overflow:auto}
+.maintenance-box{width:100%;height:100%;min-height:100%;padding:0;border:0;border-radius:0;background:#020902;box-shadow:none;display:flex;align-items:center;justify-content:center}
+.maintenance-box img{display:block;width:100%;height:100%;max-height:100vh;object-fit:contain}
+@media(max-width:600px){.maintenance-box img{width:100%;height:auto;max-height:100vh;object-fit:contain}}
+
+/* ZYDRIS HP GAME SWITCHER UPDATE */
+.game-switcher{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.game-choice{position:relative;overflow:hidden;min-height:150px;border:1px solid #42648c;border-radius:18px;background:#0b1222;cursor:pointer;text-align:left;padding:16px;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .4s;isolation:isolate}
+.game-choice:active{transform:scale(.97)}.game-choice.active{border-color:#65dcff;box-shadow:0 0 0 2px #65dcff25,0 0 35px #4388ff40;transform:translateY(-2px)}
+.game-choice:before{content:"";position:absolute;inset:0;background-size:cover;background-position:center;opacity:.34;filter:blur(1px);transition:opacity .5s,transform .7s;z-index:-1}
+.game-choice.ff:before{background-image:url('assets/image-02.jpg')}
+.game-choice.rb:before{background-image:url('assets/image-03.jpg')}
+.game-choice:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#03060ccc,#050a18aa,transparent);z-index:-1}
+.game-choice:hover:before{opacity:.5;transform:scale(1.05)}.game-choice .glabel{display:block;font-size:12px;letter-spacing:2px;color:#9db4d2;font-weight:800}.game-choice strong{display:block;font-size:clamp(18px,5vw,25px);margin-top:8px;letter-spacing:1px}.game-choice small{display:block;color:#b5c9e7;margin-top:6px}
+.game-content{position:relative;overflow:hidden;border-radius:16px;transition:opacity .38s,transform .42s,filter .38s;opacity:1;transform:translateY(0);filter:blur(0)}.game-content.switching{opacity:0;transform:scale(.985) translateY(8px);filter:blur(3px)}
+#gameTitle{margin:4px 0 14px}#regionWrap{transition:opacity .3s}.game-back{margin:0 0 12px}
+@media(max-width:460px){.game-choice{min-height:120px;padding:12px}}
+
+
+.game-backdrop{position:fixed;inset:0;z-index:-2;pointer-events:none;background:#030711;overflow:hidden}.game-backdrop:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,#142b53aa,transparent 62%),linear-gradient(#050812d9,#050812e8)}.game-bg{position:absolute;inset:-5%;background-position:center;background-repeat:no-repeat;background-size:cover;filter:blur(7px);opacity:.12;transform:scale(1.05);transition:opacity .65s ease,transform .9s ease}#gameBgFF{background-image:url('assets/image-04.jpg')}#gameBgRB{background-image:url('assets/image-05.jpg');opacity:0}body.roblox-bg #gameBgFF{opacity:0}body.roblox-bg #gameBgRB{opacity:.13;transform:scale(1)}
+
+
+/* ZYDRIS HP: wallpaper dual-game permanent, portrait page */
+.game-backdrop{position:fixed;inset:0;z-index:-2;pointer-events:none;background:#030711;overflow:hidden}
+.game-backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,8,18,.70),rgba(4,8,18,.78) 48%,rgba(4,8,18,.70)),radial-gradient(ellipse at 50% 30%,rgba(20,43,83,.38),transparent 65%)}
+.game-bg{position:absolute;top:0;bottom:0;left:0;right:auto;width:50%;background-position:center;background-repeat:no-repeat;background-size:cover;filter:blur(4px);opacity:.24;transform:none;transition:none}
+#gameBgRB{left:0;right:auto;width:50%;opacity:.24;transform:none}
+#gameBgFF{left:auto;right:0;width:50%;opacity:.24;transform:none}
+body.roblox-bg #gameBgFF,body.roblox-bg #gameBgRB{opacity:.24;transform:none}
+@media(max-width:560px){.game-bg{filter:blur(3px);opacity:.22}}
+/* UPDATED WALLPAPER: Roblox left / Free Fire right, no blue tint */
+.game-backdrop{background:#090607 url("assets/image-06.jpg") center center / cover no-repeat !important}
+.game-backdrop:after{background:linear-gradient(180deg,rgba(0,0,0,.20),rgba(0,0,0,.30)) !important}
+.game-bg{opacity:0 !important}
+
+/* SAFE global green dragon background */
+body{background:#020803!important;background-image:radial-gradient(ellipse at 50% 0%,rgba(8,95,27,.42),transparent 65%),linear-gradient(135deg,#020803,#06190b 50%,#020803)!important;isolation:isolate;}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.12;background-image:url(assets/image-07.webp);background-repeat:no-repeat;background-position:right bottom;background-size:min(68vw,760px) auto;}
+body>*{position:relative;z-index:1;}
+
+</style>
+<style id="zy-wheel-style">.zy-wheel-card{text-align:center}.zy-wheel-wrap{position:relative;width:min(280px,75vw);height:min(280px,75vw);margin:18px auto 10px}.zy-wheel{width:100%;height:100%;border-radius:50%;border:5px solid #80caff;box-shadow:0 0 22px #399dff55;background:conic-gradient(#1c5e9b 0deg 60deg,#15355b 60deg 120deg,#3589ad 120deg 180deg,#164a80 180deg 240deg,#2672a4 240deg 300deg,#102a50 300deg 360deg);position:relative;display:flex;align-items:center;justify-content:center;transition:transform 4s cubic-bezier(.12,.75,.15,1)}.zy-wheel span{position:absolute;font-weight:900;font-size:22px;color:#fff;text-shadow:0 2px 6px #000;left:50%;top:50%;transform-origin:0 0}.zy-wheel span:nth-child(1){transform:rotate(0deg) translate(85px)}.zy-wheel span:nth-child(2){transform:rotate(60deg) translate(85px) rotate(-60deg)}.zy-wheel span:nth-child(3){transform:rotate(120deg) translate(85px) rotate(-120deg)}.zy-wheel span:nth-child(4){transform:rotate(180deg) translate(85px) rotate(-180deg)}.zy-wheel span:nth-child(5){transform:rotate(240deg) translate(85px) rotate(-240deg)}.zy-wheel span:nth-child(6){transform:rotate(300deg) translate(85px) rotate(-300deg)}.zy-wheel-pointer{position:absolute;z-index:2;top:-6px;left:50%;transform:translateX(-50%);font-size:28px;color:#ffe58a;text-shadow:0 2px 4px #000}.zy-wheel-actions{display:grid;gap:8px;justify-items:center}.zy-wheel-actions button{max-width:280px;width:100%;font-weight:900}.zy-wheel-actions #zyWheelResult{min-height:22px}</style>
+<style id="zy-missions-style">.zy-tabs{display:flex;gap:10px;margin:12px 0}.zy-tab{flex:1;border:1px solid #345478;background:#101b2c;color:#c8dcf5;border-radius:14px;padding:13px;font-weight:800}.zy-tab.active{background:linear-gradient(135deg,#234c86,#162b4a);border-color:#76a9ff;color:#fff}.zy-hp-balance{font-size:30px;font-weight:900;color:#9be9c0}.zy-mission{border:1px solid #2b4567;background:#0e192a;border-radius:14px;padding:13px;margin:10px 0}.zy-mission p{color:#b8cce4}.zy-mission button{margin-top:8px}.zy-claim-proof{width:100%;margin-top:8px}.zy-claim-status{font-size:12px;color:#a7bddb;margin-top:6px}</style>
+<style id="zydris-dragon-bg-only">
+/* FONDO: reemplazo exclusivamente de fondos antiguos Roblox/Free Fire por dragon verde */
+body{background:#021004!important;background-image:url("assets/image-08.jpg")!important;background-size:cover!important;background-position:center center!important;background-attachment:fixed!important;background-repeat:no-repeat!important;}
+.game-backdrop{background:#021004!important;background-image:url("assets/image-09.jpg")!important;background-size:cover!important;background-position:center center!important;background-attachment:fixed!important;}
+.game-backdrop:after{background:linear-gradient(90deg,rgba(0,8,0,.20),rgba(0,8,0,.25))!important;}
+.game-bg,#gameBgFF,#gameBgRB{display:none!important;opacity:0!important;background-image:none!important;}
+</style></head>
+<body><div class="game-backdrop" aria-hidden="true"><div class="game-bg" id="gameBgFF"></div><div class="game-bg" id="gameBgRB"></div></div>
+<main>
+<section id="auth" class="card">
+<div class="auth-icon">✦</div><h2>Entrá a tu cuenta</h2><p class="muted">Registrate o iniciá sesión para continuar a la tienda.</p>
+<input id="email" type="email" placeholder="Tu correo">
+<input id="password" type="password" placeholder="Contraseña">
+<div class="row"><button id="login">Iniciar sesión</button><button id="register" class="secondary">Registrarme</button></div>
+<p id="authmsg" class="small"></p>
+</section>
+<section id="shop" class="hidden">
+<div class="zy-top"><div class="zy-logo"><span class="zy-badge">Z</span><div><b>ZYDRIS <em>HP</em></b><small>TU TIENDA GAMER</small></div></div><span class="zy-online"><i></i> ONLINE</span></div>
+<div class="zy-strip">✦ ROBUX · DIAMANTES · RECARGAS GAMER · SOPORTE ✦</div>
+<div class="zy-banner"><div class="zy-banner-copy"><span class="zy-tag">RECARGAS DIGITALES</span><h1>TU JUEGO.<br><span>TU MOMENTO.</span></h1><p>Robux y diamantes para tus juegos favoritos.</p><a href="#zyStoreTab" onclick="document.getElementById('zyStoreTab').scrollIntoView({behavior:'smooth'});return false;">VER PRODUCTOS <b>↗</b></a></div><div class="zy-orb"><strong>HP</strong><small>ZYDRIS</small></div></div>
+
+<div class="card row"><div><b id="welcome">Hola</b><div class="small">Sesión iniciada</div></div><button id="logout" class="secondary">Cerrar sesión</button></div>
+<div class="zy-tabs"><button class="zy-tab active" data-tab="store">🛒 TIENDA</button><button class="zy-tab" data-tab="tasks">🎯 TAREAS</button></div><div id="zyStoreTab">
+<div id="playerIdWrap" class="player-id-wrap"><label for="playerId"><b>🆔 Poné tu ID de jugador (Free Fire)</b></label><input id="playerId" type="text" inputmode="numeric" autocomplete="off" placeholder="Tu ID de jugador"><p class="small">Este campo es independiente de los pedidos.</p></div><div class="card"><h2>🎮 Seleccioná un juego</h2><div class="game-switcher"><button type="button" class="game-choice ff active" data-game="FREE_FIRE"><span class="glabel">RECARGAS</span><strong>FREE FIRE</strong><small>Diamantes · LATAM</small></button><button type="button" class="game-choice rb" data-game="ROBLOX"><span class="glabel">ROBux</span><strong>ROBLOX</strong><small>Elegí tu paquete de Robux</small></button></div><div id="regionWrap" class="region-wrap"><h2>🌎 Seleccioná tu región</h2><select id="region"><option>LATAM</option><option>Otra región</option></select><p id="paymentInfo" class="small">LATAM · Mercado Pago. Para otras regiones, contactá soporte.</p></div><div class="game-content" id="gameContent"><h2 id="gameTitle">💎 Paquetes Free Fire LATAM</h2><div class="grid" id="packages"></div></div></div></div><section id="zyTasksTab" class="hidden"><div class="card zy-wheel-card"><h2>🎡 Ruleta HP</h2><p class="small">Cada giro cuesta <b>10 HP</b>. Premios posibles: 0, 5, 10, 20, 50 o 100 HP.</p><div class="zy-wheel-wrap"><div id="zyWheel" class="zy-wheel" aria-label="Ruleta de premios HP"><span>0</span><span>5</span><span>10</span><span>20</span><span>50</span><span>100</span></div><div class="zy-wheel-pointer">▼</div></div><div class="zy-wheel-actions"><button id="zySpinButton" type="button">🎲 GIRAR · 10 HP</button><div id="zyWheelResult" class="small" aria-live="polite">Iniciá sesión y acumulá HP para jugar.</div></div></div><div class="card zy-hp-card"><h2>⭐ Tu saldo HP</h2><div id="zyHpBalance" class="zy-hp-balance">— HP</div><p class="small">Ganás HP completando misiones. Los reclamos se revisan para evitar errores.</p></div><div class="card"><h2>🎯 Misiones disponibles</h2><div id="zyMissionsList">Cargando misiones…</div></div><div class="card"><h2>📨 Mis reclamos</h2><div id="zyMyClaims">Cargando…</div></div></section><div class="card"><h2>📦 Seguimiento de mis pedidos</h2><p class="muted">Buscá tu compra con el código que recibiste al hacer el pedido, o consultá todos tus pedidos abajo.</p><div class="row"><input id="trackingCode" type="text" placeholder="Ej.: ZH-ABC123" autocomplete="off"><button id="trackOrder" type="button">Buscar pedido</button></div><p id="trackingMessage" class="small" aria-live="polite"></p><div id="orders" class="muted">Todavía no tenés pedidos.</div></div>
+<div class="card support-card"><h2>💬 Soporte</h2><div id="support" class="status">Consultando disponibilidad…</div><p>¿Necesitás ayuda con un pedido?</p><button id="openChat" class="secondary">Hablar con soporte</button></div>
+</section>
+</main>
+<div id="maintenanceScreen" class="maintenance-screen hidden" role="alert" aria-label="ZYDRIS HP en mantenimiento"><div class="maintenance-box"><span id="maintenanceMessage" hidden></span><img src="assets/image-10.png" alt="ZYDRIS HP: en mantenimiento. Si hay alguna falla o problema con un pedido, contactanos al soporte. Gracias por tu apoyo."></div></div>
+<button id="openCoupons" class="coupon-fab" type="button" aria-label="Canjear cupón">🎟️ <span>Cupones</span></button>
+<div id="couponModal" class="chat-modal hidden" role="dialog" aria-modal="true" aria-label="Canjear cupón">
+  <div class="chat-window coupon-window"><div class="chat-top"><div><b>🎟️ Cupones ZYDRIS HP</b><small>Canjeá un código de descuento</small></div><button id="closeCoupons" class="close-chat" aria-label="Cerrar">×</button></div>
+    <p class="muted">Ingresá el código que te compartieron. Cada cuenta puede reclamar cada cupón una sola vez.</p>
+    <input id="couponCode" type="text" maxlength="32" placeholder="Ej.: DD103" autocomplete="off">
+    <button id="claimCoupon">Canjear código</button><p id="couponResult" class="small" aria-live="polite"></p>
+    <div id="myCoupons"></div>
+  </div>
+</div>
+<div id="chatModal" class="chat-modal hidden" role="dialog" aria-modal="true" aria-label="Chat de soporte">
+  <div class="chat-window"><div class="chat-top"><div><b>ZYDRIS HP · Soporte</b><small id="chatSupportStatus">Conectando…</small></div><button id="closeChat" class="close-chat" aria-label="Cerrar">×</button></div>
+    <div id="chat" class="chat-history"></div><textarea id="message" rows="2" placeholder="Escribí tu mensaje…"></textarea><button id="send">Enviar mensaje</button><p class="small">No envíes contraseñas ni datos de pago por el chat.</p>
+  </div>
+</div>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const URL='https://sljxvffppvhbfralcclx.supabase.co';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNsanh2ZmZwcHZoYmZyYWxjY2x4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MzM5MzYsImV4cCI6MjExMDUwOTkzNn0.CJ8pxJkAzHo9czDW6DMgaVhO2EbPu0SGaKjCiBL-Dnc';
+const db=createClient(URL,KEY);
+const $=id=>document.getElementById(id);
+let publishedSales=[];
+let user=null;
+function say(t){$('authmsg').textContent=t}
+async function enter(u){user=u;$('auth').classList.add('hidden');$('shop').classList.remove('hidden');$('welcome').textContent='Hola, '+(u.email||'cliente');await loadOrders();await loadChat();await loadSupport();await loadPublishedSales();subscribe()}
+$('login').onclick=async()=>{let {data,error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error)say(error.message);else enter(data.user)};
+$('register').onclick=async()=>{const email=$('email').value.trim();const password=$('password').value;if(!email||!password){say('Ingresá tu correo y contraseña.');return}let {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:'https://betagem-12345web.github.io/pagina-zydis/'}});if(error)say(error.message);else if(data.session)enter(data.user);else say('Registro creado. La autenticación y el estado de la cuenta quedan gestionados por Supabase.');};
+
+$('logout').onclick=async()=>{await db.auth.signOut();location.reload()};
+let currentGame='FREE_FIRE';
+async function loadPublishedSales(){const {data,error}=await db.from('published_sales').select('*').eq('active',true).order('created_at',{ascending:false});if(error){$('packages').innerHTML=`<p class="small">No se pudieron cargar las ventas: ${esc(error.message)}</p>`;return}publishedSales=data||[];renderPublishedSales()}
+function renderPublishedSales(){let rows=publishedSales.filter(s=>(s.game||'FREE_FIRE')===currentGame);if(currentGame==='FREE_FIRE'){const chosen=$('region').value;rows=rows.filter(s=>chosen==='LATAM'?String(s.region||'LATAM').toUpperCase()==='LATAM':String(s.region||'LATAM').toUpperCase()!=='LATAM')}if(!rows.length){$('packages').innerHTML=`<div class="item"><b>Próximamente</b><p class="small">Todavía no hay paquetes publicados para ${currentGame==='ROBLOX'?'Roblox':'Free Fire'}${currentGame==='FREE_FIRE'?' en esta región':''}.</p></div>`;return}$('packages').innerHTML=rows.map(s=>`<div class="pkg item"><b>${esc(s.diamonds)}</b><span class="small">${currentGame==='FREE_FIRE'?esc(s.region)+' · ':''}$${Number(s.price_ars).toLocaleString('es-AR')} ARS</span><button data-buy="${esc(s.id)}">Comprar</button></div>`).join('')}
+function switchGame(game){if(game===currentGame)return;const content=$('gameContent');content.classList.add('switching');document.querySelectorAll('.game-choice').forEach(btn=>btn.classList.toggle('active',btn.dataset.game===game));setTimeout(()=>{currentGame=game;document.body.classList.toggle('roblox-bg',game==='ROBLOX');$('regionWrap').style.display=game==='FREE_FIRE'?'':'none';$('playerIdWrap').style.display=game==='FREE_FIRE'?'block':'none';$('gameTitle').textContent=game==='ROBLOX'?'🟦 Paquetes de Robux':'💎 Paquetes Free Fire LATAM';content.classList.remove('switching');renderPublishedSales()},390)}
+document.querySelectorAll('.game-choice').forEach(btn=>btn.addEventListener('click',()=>switchGame(btn.dataset.game)));
+$('region').onchange=()=>{ $('paymentInfo').textContent=$('region').value==='LATAM'?'LATAM · Mercado Pago. Para otras regiones, contactá soporte.':'Otras regiones · Pedidos y pagos se coordinan por soporte.';renderPublishedSales()};
+$('packages').onclick=async e=>{let b=e.target.closest('button[data-buy]');if(!b)return;const sale=publishedSales.find(x=>x.id===b.dataset.buy);if(!sale)return;const code='ZH-'+Math.random().toString(36).slice(2,8).toUpperCase();b.disabled=true;const {error}=await db.from('orders').insert({order_code:code,customer_name:user.email,package_name:`${sale.diamonds} · $${Number(sale.price_ars).toLocaleString('es-AR')} ARS`,region:currentGame==='ROBLOX'?'ROBLOX':sale.region,payment_method:'Mercado Pago',payment_link:sale.payment_link,payment_status:'pending',delivery_status:'pending',user_id:user.id});b.disabled=false;if(error){alert('No se pudo crear el pedido: '+error.message);return}alert(`Pedido creado. Código: ${code}\nSe abrirá el link de pago.`);await loadOrders();if(/^https?:\/\//i.test(sale.payment_link))window.open(sale.payment_link,'_blank','noopener');};
+function paymentLabel(value){return value==='paid'?'Pagado':value==='pending'?'Pendiente de pago':(value||'Sin actualizar')}
+function deliveryLabel(value){return value==='delivered'?'Entregado':value==='processing'?'En proceso':value==='pending'?'Pendiente':(value||'Sin actualizar')}
+function orderCard(o){const paid=o.payment_status==='paid',delivered=o.delivery_status==='delivered',processing=o.delivery_status==='processing';return `<div class="msg"><b>${esc(o.order_code)}</b> · ${esc(o.package_name)}<br>Región: ${esc(o.region)}<br>Método: ${esc(o.payment_method||'A coordinar')}<p><b>Pago:</b> <span>${paymentLabel(o.payment_status)}</span><br><b>Entrega:</b> <span>${deliveryLabel(o.delivery_status)}</span></p><div class="small">${paid?'✅ Pago confirmado':'🕒 Esperando confirmación del pago'}<br>${delivered?'✅ Pedido entregado':processing?'🔄 Tu pedido está en proceso':'📦 Tu pedido todavía no fue preparado'}</div>${o.payment_link?`<br><a href="${safeUrl(o.payment_link)}" target="_blank" rel="noopener">Abrir link de pago</a>`:''}</div>`}
+async function loadOrders(){let {data,error}=await db.from('orders').select('order_code,package_name,region,payment_method,payment_link,payment_status,delivery_status,created_at').eq('user_id',user.id).order('created_at',{ascending:false});$('orders').innerHTML=error?esc(error.message):(data?.length?data.map(orderCard).join(''):'Todavía no tenés pedidos.')}
+$('trackOrder').onclick=async()=>{const code=$('trackingCode').value.trim().toUpperCase();if(!code){$('trackingMessage').textContent='Ingresá el código de tu pedido.';return}$('trackingMessage').textContent='Buscando pedido…';const {data,error}=await db.from('orders').select('order_code,package_name,region,payment_method,payment_link,payment_status,delivery_status,created_at').eq('user_id',user.id).ilike('order_code',code).maybeSingle();if(error){$('trackingMessage').textContent='No se pudo consultar el pedido: '+error.message;return}if(!data){$('trackingMessage').textContent='No encontramos ese código en tu cuenta. Revisalo e intentá de nuevo.';return}$('trackingMessage').textContent='¡Encontramos tu pedido!';$('orders').innerHTML=orderCard(data)+'<button id="showAllOrders" class="secondary" type="button">Ver todos mis pedidos</button>';$('showAllOrders').onclick=loadOrders};
+$('trackingCode').addEventListener('keydown',e=>{if(e.key==='Enter')$('trackOrder').click()});
+async function loadChat(){let {data,error}=await db.from('messages').select('message,sender,created_at').eq('user_id',user.id).order('created_at');$('chat').innerHTML=error?`<p class="small">${error.message}</p>`:(data||[]).map(m=>`<div class="msg ${m.sender==='customer'?'mine':''}"><b>${m.sender==='admin'?'Soporte':'Vos'}:</b> ${esc(m.message)}</div>`).join('')}
+function safeUrl(s){let v=String(s||'');return /^https?:/i.test(v)?esc(v):'#'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openChat(){if(!user){say('Iniciá sesión para hablar con soporte.');return}$('chatModal').classList.remove('hidden');loadChat()}
+$('openChat').onclick=openChat;$('closeChat').onclick=()=> $('chatModal').classList.add('hidden');$('chatModal').addEventListener('click',e=>{if(e.target===$('chatModal'))$('chatModal').classList.add('hidden')});
+$('region').onchange=()=>{$('paymentInfo').textContent=$('region').value==='LATAM'?'LATAM · Mercado Pago. Para otras regiones, contactá soporte.':'Otras regiones · Pedidos y pagos se coordinan por soporte.'};
+$('send').onclick=async()=>{let message=$('message').value.trim();if(!message)return;let {error}=await db.from('messages').insert({customer_name:user.email,message,sender:'customer',user_id:user.id});if(error)alert(error.message);else{$('message').value='';loadChat()}};
+
+// Cupones: el servidor valida stock y evita reclamos duplicados.
+$('openCoupons').onclick=()=>{if(!user){say('Iniciá sesión para canjear un cupón.');return}$('couponModal').classList.remove('hidden');loadMyCoupons()};
+$('closeCoupons').onclick=()=> $('couponModal').classList.add('hidden');
+$('couponModal').addEventListener('click',e=>{if(e.target===$('couponModal'))$('couponModal').classList.add('hidden')});
+$('claimCoupon').onclick=async()=>{
+  if(!user){$('couponResult').textContent='Iniciá sesión para canjear un cupón.';return}
+  const code=$('couponCode').value.trim().toUpperCase();
+  if(!code){$('couponResult').textContent='Escribí un código.';return}
+  $('claimCoupon').disabled=true;$('couponResult').textContent='Verificando código…';
+  const {data,error}=await db.rpc('claim_coupon',{p_code:code});
+  $('claimCoupon').disabled=false;
+  if(error){$('couponResult').textContent=error.message.includes('already_claimed')?'Ya reclamaste este cupón.':error.message.includes('sold_out')?'Este cupón está agotado.':error.message.includes('invalid_coupon')?'El código no existe o está desactivado.':error.message;return}
+  const amount=Number(data.discount_amount).toLocaleString('es-AR');
+  $('couponResult').innerHTML=`<div class="coupon-result coupon-success"><b>¡Cupón reclamado!</b><br>Descuento obtenido: <b>$${amount} ARS</b><br>Código: <b>${esc(data.code)}</b><br><span class="small">Mostrá este cupón al coordinar tu compra con soporte.</span></div>`;
+  $('couponCode').value='';await loadMyCoupons();
+};
+async function loadMyCoupons(){
+ const {data,error}=await db.from('coupon_claims').select('id,created_at,coupons(code,discount_amount)').eq('user_id',user.id).order('created_at',{ascending:false});
+ $('myCoupons').innerHTML=error?`<p class="small">${esc(error.message)}</p>`:(data?.length?'<h3>Mis cupones reclamados</h3>'+data.map(c=>`<div class="msg"><b>${esc(c.coupons?.code||'Cupón')}</b> · $${Number(c.coupons?.discount_amount||0).toLocaleString('es-AR')} ARS de descuento</div>`).join(''):'<p class="small">Todavía no reclamaste cupones.</p>');
+}
+
+async function loadSupport(){let {data}=await db.from('support_status').select('is_online,maintenance_enabled,maintenance_message').eq('id',1).maybeSingle();$('support').textContent=data?.is_online?'🟢 Soporte en línea':'🟡 Soporte no disponible';$('chatSupportStatus').textContent=data?.is_online?'🟢 En línea':'🟡 Ausente';const active=!!data?.maintenance_enabled;$('maintenanceScreen').classList.toggle('hidden',!active);$('maintenanceMessage').textContent=data?.maintenance_message||'Estamos realizando mejoras. Volvé a visitarnos pronto.';}
+function subscribe(){db.channel('customer-live').on('postgres_changes',{event:'*',schema:'public',table:'orders',filter:`user_id=eq.${user.id}`},loadOrders).on('postgres_changes',{event:'*',schema:'public',table:'messages',filter:`user_id=eq.${user.id}`},loadChat).on('postgres_changes',{event:'*',schema:'public',table:'support_status'},loadSupport).on('postgres_changes',{event:'*',schema:'public',table:'published_sales'},loadPublishedSales).subscribe()}
+let {data:{user:existing}}=await db.auth.getUser();if(existing)await enter(existing);
+</script>
+\n<style id="zydris-additions-style">
+.player-id-wrap{display:block;margin:0 0 14px;padding:14px;border:1px solid #65dcff55;border-radius:14px;background:linear-gradient(135deg,#0c1b2c,#111827)}
+.player-id-wrap label{display:block;margin-bottom:6px;color:#d8f6ff}.player-id-wrap input{width:100%;box-sizing:border-box}
+.zy-footer{text-align:center;padding:24px 14px 150px;color:#aab6ca;font-size:13px}.zy-terms-link{background:transparent;border:0;color:#d7edff;text-decoration:underline;cursor:pointer;padding:5px}
+.zy-floats{position:fixed;right:14px;bottom:88px;z-index:100000;display:flex;flex-direction:column;gap:8px;align-items:flex-end;max-width:calc(100vw - 20px)}
+.zy-float{width:auto;max-width:calc(100vw - 28px);margin:0;border-radius:999px;padding:12px 16px;border:1px solid #ffffff30;background:#151a20;color:#fff;box-shadow:0 8px 28px #0009;font-size:13px;cursor:pointer;white-space:normal}
+.zy-modal{position:fixed;inset:0;z-index:100001;background:#000b;backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:16px}.zy-modal.hidden{display:none!important}
+.zy-modal-card{position:relative;width:min(440px,100%);max-height:85vh;overflow:auto;background:#14191f;color:#fff;border:1px solid #ffffff25;border-radius:18px;padding:22px;box-shadow:0 20px 60px #0009}.zy-modal-card h2{padding-right:30px}
+.zy-close{position:absolute;top:8px;right:10px;width:42px;margin:0;padding:2px;background:transparent;border:0;color:#fff;font-size:26px;cursor:pointer;box-shadow:none}.zy-payment-method{padding:13px;border:1px solid #ffffff25;border-radius:12px;margin:12px 0;background:#101925}
+@media(max-width:560px){.zy-floats{right:10px;bottom:84px;gap:7px}.zy-float{font-size:12px;padding:10px 13px}}
+</style>
+<footer class="zy-footer"><p>Al continuar, aceptás el uso de cookies y la configuración de este sitio.</p><button type="button" class="zy-terms-link" id="zyOpenTerms">Términos y condiciones</button></footer>
+<div class="zy-floats"><button id="zyPaymentFloat" class="zy-float" type="button">💳 Métodos de pago</button><button id="zyWhatsappFloat" class="zy-float" type="button">📱 Agregá tu número de WhatsApp</button></div>
+<div id="zyPaymentModal" class="zy-modal hidden" role="dialog" aria-modal="true" aria-labelledby="zyPaymentTitle"><div class="zy-modal-card"><button class="zy-close" id="zyClosePayment" aria-label="Cerrar">×</button><h2 id="zyPaymentTitle">💳 Métodos de pago</h2><div class="zy-payment-method">🟦 <b>Mercado Pago</b> <span class="small">Disponible</span></div><p class="small">Por ahora, Mercado Pago. Próximamente se podrán sumar otros medios.</p></div></div>
+<div id="zyWhatsappModal" class="zy-modal hidden" role="dialog" aria-modal="true" aria-labelledby="zyWhatsappTitle"><div class="zy-modal-card"><button class="zy-close" id="zyCloseWhatsapp" aria-label="Cerrar">×</button><h2 id="zyWhatsappTitle">📱 Agregá tu número de WhatsApp</h2><p class="small">Es un dato de tu perfil, separado de los pedidos. Podés guardarlo o editarlo cuando quieras.</p><label for="zyWhatsappInput">Número de WhatsApp</label><input id="zyWhatsappInput" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej.: +54 9 11 1234 5678"><button id="zySaveWhatsapp" type="button">Guardar número</button><p id="zyWhatsappStatus" class="small" aria-live="polite"></p></div></div>
+<div id="zyTermsModal" class="zy-modal hidden" role="dialog" aria-modal="true" aria-labelledby="zyTermsTitle"><div class="zy-modal-card"><button class="zy-close" id="zyCloseTerms" aria-label="Cerrar">×</button><h2 id="zyTermsTitle">📄 Términos y condiciones</h2><div id="zyTermsText"></div></div></div>
+<script type="module">
+// These features are isolated so the existing store script remains intact.
+const zy$=id=>document.getElementById(id);
+const zyModal=(id,open)=>zy$(id)?.classList.toggle('hidden',!open);
+zy$('zyPaymentFloat').onclick=()=>zyModal('zyPaymentModal',true);
+zy$('zyClosePayment').onclick=()=>zyModal('zyPaymentModal',false);
+zy$('zyPaymentModal').addEventListener('click',e=>{if(e.target===zy$('zyPaymentModal'))zyModal('zyPaymentModal',false)});
+zy$('zyWhatsappFloat').onclick=()=>{zyModal('zyWhatsappModal',true);zy$('zyWhatsappStatus').textContent='';zy$('zyWhatsappInput').value=localStorage.getItem('zydris_profile_whatsapp')||''};
+zy$('zyCloseWhatsapp').onclick=()=>zyModal('zyWhatsappModal',false);
+zy$('zyWhatsappModal').addEventListener('click',e=>{if(e.target===zy$('zyWhatsappModal'))zyModal('zyWhatsappModal',false)});
+zy$('zySaveWhatsapp').onclick=()=>{const n=zy$('zyWhatsappInput').value.trim();if(!n){zy$('zyWhatsappStatus').textContent='Ingresá tu número para guardarlo.';return}localStorage.setItem('zydris_profile_whatsapp',n);zy$('zyWhatsappStatus').textContent='Número guardado en este dispositivo. Podés editarlo cuando quieras.'};
+zy$('zyOpenTerms').onclick=()=>zyModal('zyTermsModal',true);
+zy$('zyCloseTerms').onclick=()=>zyModal('zyTermsModal',false);
+zy$('zyTermsModal').addEventListener('click',e=>{if(e.target===zy$('zyTermsModal'))zyModal('zyTermsModal',false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.zy-modal').forEach(m=>m.classList.add('hidden'))});
+const zyPlayer=zy$('playerId');if(zyPlayer){zyPlayer.value=localStorage.getItem('zydris_ff_player_id')||'';zyPlayer.addEventListener('input',()=>localStorage.setItem('zydris_ff_player_id',zyPlayer.value.trim()));zy$('playerIdWrap').style.display='block';}
+</script>
+
+<script type="module">
+import {createClient as zyCreateClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const zyDB=zyCreateClient('https://sljxvffppvhbfralcclx.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNsanh2ZmZwcHZoYmZyYWxjY2x4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MzM5MzYsImV4cCI6MjExMDUwOTkzNn0.CJ8pxJkAzHo9czDW6DMgaVhO2EbPu0SGaKjCiBL-Dnc');
+const zyId=x=>document.getElementById(x); const zyEsc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let zySpinBusy=false;let zySpinAngle=0;const zySpinBtn=zyId('zySpinButton'),zyWheel=zyId('zyWheel'),zyWheelResult=zyId('zyWheelResult');if(zySpinBtn){zySpinBtn.onclick=async()=>{if(zySpinBusy)return;let {data:{user}}=await zyDB.auth.getUser();if(!user){zyWheelResult.textContent='Iniciá sesión para usar la ruleta.';return;}zySpinBusy=true;zySpinBtn.disabled=true;zyWheelResult.textContent='Girando…';let {data:prize,error}=await zyDB.rpc('zy_hp_spin');if(error){zyWheelResult.textContent=error.message.includes('HP insuficientes')?'No tenés 10 HP para girar.':error.message;zySpinBtn.disabled=false;zySpinBusy=false;return;}let prizeNum=Number(prize);let target={0:0,5:300,10:240,20:180,50:120,100:60}[prizeNum]??0;zySpinAngle+=1440+((360-target+360)%360);zyWheel.style.transform=`rotate(${zySpinAngle}deg)`;setTimeout(()=>{zyWheelResult.textContent=`🎉 ¡Ganaste ${prizeNum} HP! ${prizeNum===0?'Esta vez no salió premio.':''}`;zySpinBtn.disabled=false;zySpinBusy=false;},4100);};}
+let zyMissionUser=null;
+function zySetTab(tab){document.querySelectorAll('.zy-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));zyId('zyStoreTab')?.classList.toggle('hidden',tab!=='store');zyId('zyTasksTab')?.classList.toggle('hidden',tab!=='tasks');if(tab==='tasks')zyId('zyTasksTab')?.dispatchEvent(new CustomEvent('zy-open-tasks'));}
+// La navegación queda en el script principal: Misiones abre aunque falle el módulo de Supabase.
+document.querySelectorAll('.zy-tab').forEach(b=>{b.type='button';b.addEventListener('click',()=>zySetTab(b.dataset.tab));});
+async function zyLoadMissions(){let {data:{user}}=await zyDB.auth.getUser();zyMissionUser=user;if(!user){zyId('zyHpBalance').textContent='Iniciá sesión';zyId('zyMissionsList').innerHTML='Entrá a tu cuenta para ver y reclamar misiones.';zyId('zyMyClaims').innerHTML='Iniciá sesión para ver tus reclamos.';return;}
+let [bal,missions,claims]=await Promise.all([zyDB.rpc('zy_hp_balance'),zyDB.from('zy_missions').select('id,title,description,reward_hp').eq('active',true).order('created_at',{ascending:false}),zyDB.from('zy_mission_claims').select('id,mission_id,status,proof,created_at,admin_note').eq('user_id',user.id).order('created_at',{ascending:false})]);
+zyId('zyHpBalance').textContent=(bal.error?'—':Number(bal.data||0))+' HP';
+zyId('zyMissionsList').innerHTML=missions.error?zyEsc(missions.error.message):(missions.data||[]).map(m=>`<article class="zy-mission"><b>${zyEsc(m.title)} · ${Number(m.reward_hp)} HP</b><p>${zyEsc(m.description)}</p><textarea class="zy-claim-proof" id="zy-proof-${m.id}" rows="2" placeholder="Contá cómo completaste la misión o pegá el enlace/evidencia"></textarea><button data-zyclaim="${m.id}" data-reward="${Number(m.reward_hp)}">Reclamar HP</button><div class="zy-claim-status" id="zy-claim-msg-${m.id}"></div></article>`).join('')||'No hay misiones activas por ahora.';
+zyId('zyMyClaims').innerHTML=claims.error?zyEsc(claims.error.message):(claims.data||[]).map(c=>`<div class="zy-mission"><b>Reclamo · ${zyEsc(c.status)}</b><p>${zyEsc(c.proof||'Sin evidencia')}<br>${zyEsc(c.admin_note||'')}</p></div>`).join('')||'Todavía no reclamaste misiones.';
+}
+zyId('zyMissionsList').onclick=async e=>{let b=e.target.closest('[data-zyclaim]');if(!b)return;if(!zyMissionUser){zyId('auth')?.scrollIntoView({behavior:'smooth'});return;}let proof=zyId('zy-proof-'+b.dataset.zyclaim)?.value.trim();let status=zyId('zy-claim-msg-'+b.dataset.zyclaim);if(!proof){status.textContent='Agregá una descripción o evidencia para que podamos verificarla.';return;}b.disabled=true;let {error}=await zyDB.from('zy_mission_claims').insert({mission_id:b.dataset.zyclaim,user_id:zyMissionUser.id,proof});b.disabled=false;status.textContent=error?error.message:'Reclamo enviado. Cuando sea aprobado, se acreditan tus HP.';if(!error)await zyLoadMissions();};
+zyId('zyTasksTab').addEventListener('zy-open-tasks',()=>zyLoadMissions());
+zyDB.auth.onAuthStateChange(()=>{if(!zyId('zyTasksTab')?.classList.contains('hidden'))zyLoadMissions();});
+</script>
+<style id="zydris-green-redesign">
+:root{--bg:#050a07;--panel:rgba(8,18,14,.93);--line:rgba(30,220,120,.25);--cyan:#24e889;--blue:#16a95b;--purple:#22cf78;--muted:#9bb8a7;--glow:0 0 28px rgba(27,232,122,.16}
+html{scroll-behavior:smooth}body{background:#040a07!important;background-image:radial-gradient(ellipse at 85% 12%,rgba(0,140,68,.22),transparent 36%),radial-gradient(ellipse at 12% 40%,rgba(0,88,49,.18),transparent 38%),linear-gradient(180,#040907,#06110b 55%,#030806)!important;background-size:auto!important;background-position:initial!important;color:#f5fff8;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.11;z-index:0;background-image:linear-gradient(120deg,transparent 48%,rgba(38,219,117,.3) 49%,transparent 50%);background-size:320px 320px}
+main{width:min(100% - 20px,900px);margin:12px auto 85px;position:relative;z-index:2}#auth.card{max-width:470px;margin:36px auto 24px;padding:26px;border:1px solid rgba(40,220,120,.26);border-radius:24px;background:linear-gradient(145deg,rgba(10,25,17,.97),rgba(5,11,9,.97));box-shadow:0 18px 60px rgba(0,0,0,.45);animation:zy-in .55s ease both}.auth-icon{color:#36e98d!important;text-shadow:0 0 18px #22d875}
+.card{background:linear-gradient(145deg,rgba(10,24,17,.94),rgba(5,12,9,.94))!important;border:1px solid rgba(30,205,111,.2)!important;border-radius:20px!important;box-shadow:0 12px 32px rgba(0,0,0,.25);backdrop-filter:blur(10px);transition:border-color .2s,box-shadow .2s}.card:hover{border-color:rgba(36,232,135,.32)!important}
+button{background:linear-gradient(135deg,#20d878,#0b9a4c)!important;color:#031109!important;border:1px solid rgba(75,255,161,.38)!important;border-radius:13px!important;font-weight:800!important;transition:transform .18s,filter .18s,box-shadow .18s}button:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 7px 25px rgba(19,220,106,.23)}button.secondary{background:rgba(11,26,18,.95)!important;color:#dfffee!important;border:1px solid rgba(36,221,125,.25)!important;box-shadow:none}
+.pkg{background:linear-gradient(150deg,rgba(12,30,20,.97),rgba(5,12,9,.97))!important;border:1px solid rgba(34,212,116,.19)!important;border-radius:17px!important;transition:transform .22s,box-shadow .22s,border-color .22s}.pkg:hover{transform:translateY(-4px);border-color:#20d878!important;box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 18px rgba(26,223,117,.1)}
+.game-switcher{gap:10px!important}.game-choice{background:linear-gradient(145deg,#0d2017,#06100a)!important;border:1px solid rgba(37,220,118,.24)!important;border-radius:18px!important;min-height:110px;transition:transform .2s,box-shadow .2s}.game-choice.active{border-color:#25df84!important;box-shadow:0 0 24px rgba(21,211,106,.14)}.game-choice:before,.game-choice:after{opacity:.2!important}.game-choice .glabel{color:#4bf09b!important}
+input,select,textarea{background:#08140e!important;color:#f3fff8!important;border:1px solid rgba(36,210,117,.23)!important;border-radius:12px!important}input:focus,select:focus,textarea:focus{border-color:#2bdf87!important;box-shadow:0 0 0 3px rgba(35,220,123,.1)!important}
+.zy-top{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border:1px solid rgba(31,211,111,.22);border-radius:18px;background:rgba(4,13,8,.93);margin-bottom:7px}.zy-logo{display:flex;align-items:center;gap:10px}.zy-badge{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#24e981,#087b3c);font-size:27px;font-weight:1000;color:#041108;box-shadow:0 0 18px rgba(29,218,115,.2)}.zy-logo b{font-size:20px;letter-spacing:1px}.zy-logo em{color:#30e68a;font-style:normal}.zy-logo small{display:block;color:#89a999;font-size:10px;letter-spacing:2px}.zy-online{font-size:10px;color:#7decb0;border:1px solid rgba(32,220,120,.2);padding:8px 10px;border-radius:99px;letter-spacing:1px}.zy-online i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#20dc7b;box-shadow:0 0 10px #20dc7b;margin-right:5px;animation:zy-pulse 1.8s infinite}.zy-strip{text-align:center;font-size:10px;color:#b8d8c6;letter-spacing:.7px;padding:9px;background:linear-gradient(90deg,transparent,rgba(18,135,66,.2),transparent);margin-bottom:10px}
+.zy-banner{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;min-height:215px;padding:22px;border-radius:22px;border:1px solid rgba(34,223,121,.25);background:linear-gradient(125deg,#07130c 15%,#0c2617 60%,#07120b);margin-bottom:15px;box-shadow:0 18px 40px rgba(0,0,0,.28)}.zy-banner:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;right:-70px;top:-85px;background:radial-gradient(circle,rgba(29,218,110,.25),rgba(17,121,65,.08) 45%,transparent 70%);animation:zy-breathe 5s ease-in-out infinite}.zy-banner-copy{position:relative;z-index:1;max-width:460px}.zy-tag{font-size:10px;letter-spacing:1.4px;color:#49ef9c;border:1px solid rgba(38,225,126,.28);padding:6px 10px;border-radius:30px}.zy-banner h1{font-size:clamp(26px,5vw,40px);line-height:1.04;margin:14px 0 8px;font-weight:950}.zy-banner h1 span{color:#35e88c;text-shadow:0 0 20px rgba(28,223,121,.2)}.zy-banner p{color:#b4c9bb;line-height:1.5;margin:0 0 14px}.zy-banner a{display:inline-flex;align-items:center;gap:22px;text-decoration:none;color:#041108;background:linear-gradient(110deg,#25d879,#078943);border:1px solid #3af094;border-radius:12px;padding:10px 14px;font-weight:900;font-size:12px}.zy-orb{position:relative;z-index:1;margin-right:20px;width:125px;height:125px;border-radius:50%;border:1px solid rgba(48,235,143,.4);display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,rgba(44,230,135,.22),rgba(5,16,10,.9) 70%);box-shadow:inset 0 0 25px rgba(30,212,110,.1),0 0 28px rgba(24,215,108,.13);animation:zy-float 4s ease-in-out infinite}.zy-orb strong{font-size:48px;color:#38e78f;text-shadow:0 0 22px rgba(33,228,127,.45)}.zy-orb small{position:absolute;bottom:16px;font-size:8px;letter-spacing:2px;color:#d9f8e5}
+@keyframes zy-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}@keyframes zy-pulse{0%,100%{opacity:1}50%{opacity:.4}}@keyframes zy-breathe{0%,100%{transform:scale(.94);opacity:.7}50%{transform:scale(1.07);opacity:1}}@keyframes zy-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(max-width:560px){main{width:calc(100% - 14px);margin:9px auto 86px}.zy-top{padding:10px 12px}.zy-logo b{font-size:17px}.zy-badge{width:38px;height:38px}.zy-online{font-size:9px;padding:7px 8px}.zy-banner{min-height:200px;padding:16px}.zy-banner-copy{max-width:75%}.zy-banner h1{font-size:29px}.zy-banner p{font-size:13px}.zy-orb{width:88px;height:88px;margin-right:-14px}.zy-orb strong{font-size:34px}.zy-orb small{bottom:11px;font-size:6px}.zy-strip{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<!-- ZYDRIS HP COMMUNITY INVITE -->
+<style id="zydris-community-style">
+#zyCommunityOverlay{position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.82);backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:16px;}
+#zyCommunityOverlay[hidden]{display:none!important}
+.zy-community-card{position:relative;width:min(520px,100%);max-height:94vh;overflow:auto;border:1px solid #43ff3d;border-radius:22px;background:linear-gradient(160deg,#071407,#020602);box-shadow:0 0 35px #20ff3270,0 20px 80px #000; padding:12px;text-align:center;animation:zyCommunityIn .45s cubic-bezier(.2,.8,.2,1) both}
+.zy-community-card img{display:block;width:100%;height:auto;max-height:66vh;object-fit:contain;border-radius:13px}
+.zy-community-close{position:absolute;right:18px;top:18px;width:38px;height:38px;border:1px solid #fff8;border-radius:50%;background:#071007eF;color:#fff;font-size:27px;line-height:1;cursor:pointer;z-index:2}
+.zy-community-join{display:block;width:100%;margin:12px auto 2px;padding:15px 18px;border:2px solid #b5ffad;border-radius:15px;background:linear-gradient(100deg,#087c20,#20e94a,#087c20);background-size:200% 100%;color:#001b05;font-size:17px;font-weight:900;letter-spacing:.3px;text-decoration:none;box-shadow:0 0 16px #24ff4a,0 0 35px #24ff4a80;animation:zyCommunityPulse 1.8s ease-in-out infinite;cursor:pointer}
+.zy-community-join:active{transform:scale(.97)}
+@keyframes zyCommunityPulse{0%,100%{transform:scale(1);box-shadow:0 0 12px #24ff4a,0 0 25px #24ff4a55}50%{transform:scale(1.035);box-shadow:0 0 22px #24ff4a,0 0 45px #24ff4aaa}}
+@keyframes zyCommunityIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.zy-community-join,.zy-community-card{animation:none!important}}
+</style>
+<div id="zyCommunityOverlay" hidden role="dialog" aria-modal="true" aria-label="Unite a la comunidad de ZYDRIS HP">
+ <div class="zy-community-card">
+  <button class="zy-community-close" id="zyCommunityClose" type="button" aria-label="Cerrar aviso">×</button>
+  <img src="assets/image-11.png" alt="Unite a nuestra comunidad ZYDRIS HP. Avisamos avances y más cosas.">
+  <a class="zy-community-join" id="zyCommunityJoin" href="https://whatsapp.com/channel/0029VbEBkETKwqSQpEePOY2t" target="_blank" rel="noopener noreferrer">💬 UNIRME AL CANAL DE WHATSAPP</a>
+ </div>
+</div>
+<script>
+(()=>{
+ const overlay=document.getElementById('zyCommunityOverlay');
+ const closeBtn=document.getElementById('zyCommunityClose');
+ const joinBtn=document.getElementById('zyCommunityJoin');
+ if(!overlay||!closeBtn||!joinBtn)return;
+ const KEY='zydris_community_next_prompt_v1';
+ const INTERVAL=20*60*1000;
+ let timer=null;
+ const maintenanceActive=()=>{const el=document.getElementById('maintenanceScreen');return !!el&&!el.classList.contains('hidden')};
+ const schedule=(delay)=>{clearTimeout(timer);timer=setTimeout(show,Math.max(1000,delay))};
+ const show=()=>{if(maintenanceActive()){schedule(INTERVAL);return}overlay.hidden=false};
+ const dismiss=()=>{overlay.hidden=true;try{localStorage.setItem(KEY,String(Date.now()+INTERVAL))}catch(e){}schedule(INTERVAL)};
+ closeBtn.addEventListener('click',dismiss);
+ joinBtn.addEventListener('click',()=>{dismiss()});
+ let next=0;try{next=Number(localStorage.getItem(KEY)||0)}catch(e){}
+ schedule(next>Date.now()?next-Date.now():INTERVAL);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)dismiss()});
+})();
+</script>
+
+</body></html>
